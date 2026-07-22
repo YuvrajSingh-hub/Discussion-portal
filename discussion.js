@@ -32,9 +32,7 @@ function createMainDiv() {
   div.style.border = "2px solid white";
   div.style.backgroundColor = "white";
   div.style.marginLeft = "350px";
-  div.style.marginTop = "30px";
-  div.style.boxShadow="2px 2px 5px 4px rgb(230,230,230)"
-  div.style.borderRadius="10px"
+  div.style.marginTop = "160px";
   document.body.appendChild(div);
   createTitle(div);
   createLowerBox(div);
@@ -43,16 +41,15 @@ createMainDiv();
 
 function createTitle(div) {
   let title = document.createElement("div");
-  title.style.width = "835";
+  title.style.width = "850";
   title.style.height = "60px";
-  title.style.backgroundColor = "rgba(16, 12, 88, 0.87)";
+  title.style.backgroundColor = "rgba(31, 130, 110, 1)";
   title.innerText = "Discussion Portal";
-  title.style.color = "gold";
-  title.style.fontFamily = "Segoe UI";
+  title.style.color = "white";
+  title.style.fontFamily = "verdana";
   title.style.paddingLeft = "20px";
   title.style.paddingTop = "15px";
   title.style.fontSize = "30px";
-  title.style.borderTopRadius="10px"
   div.appendChild(title);
 }
 
@@ -129,7 +126,7 @@ function createResponseForm(subject, question, id) {
   addQue.style.marginLeft = "60px";
   addQue.style.marginTop = "10px";
   addQue.style.width = "400px";
-  addQue.style.overflowWrap="break-word"
+  addQue.style.height = "60px";
   responseDiv.appendChild(addQue);
   resolve(responseDiv, subject, question, id);
   makeres(responseDiv);
@@ -150,9 +147,9 @@ function createNewQuestionButton(upperdiv) {
   newque.innerText = "Next Question Form";
   newque.style.float = "left";
   newque.style.height = "30px";
-  newque.style.backgroundColor = "rgba(186, 161, 19, 1)";
+  newque.style.backgroundColor = "rgba(34, 51, 240, 1)";
   newque.style.color = "white";
-  newque.style.border = "2px solid rgba(175, 152, 19, 1)"
+  newque.style.border = "2px solid rgba(34, 51, 240, 1)";
   newque.style.marginLeft = "10px";
   newque.style.marginTop = "15px";
   newque.style.borderRadius = "3px";
@@ -222,12 +219,6 @@ function createNewQuestions(subject, question, id, time) {
   quediv.setAttribute("data-subject", subject);
   quediv.setAttribute("data-question", question);
   quediv.style.overflowWrap = "break-word";
-  quediv.style.marginBottom="10px";
-  quediv.style.backgroundColor="rgb(230,230,230";
-  quediv.style.marginLeft="10px";
-  quediv.style.borderRadius="20px"
-  quediv.style.paddingTop="5px"
-  quediv.style.color="black"
   quediv.innerHTML =
     `<span style="font-weight:bold;font-size:20px;">${subject}</span>` +
     "<br>" +
@@ -296,15 +287,13 @@ function createQueBox(formDiv) {
 function createSubmit(formDiv) {
   let submit = document.createElement("button");
   submit.innerText = "submit";
-  submit.style.backgroundColor = "navy";
-  submit.style.color = "rgba(244, 219, 82, 1)";
-  submit.style.border = "2px solid navy";
+  submit.style.backgroundColor = "rgba(34, 51, 240, 1)";
+  submit.style.color = "white";
+  submit.style.border = "2px solid rgba(34, 51, 240, 1)";
   submit.style.float = "right";
-  submit.style.marginTop = "110px";
-  submit.style.marginBottom= "30px";
-  submit.style.marginRight = "30px";
+  submit.style.marginTop = "150px";
+  submit.style.marginRight = "20px";
   submit.style.height = "30px";
-  submit.style.width = "70px";
   submit.style.borderRadius = "5px";
   submit.id = "submit";
   submit.onclick = () => {
@@ -369,13 +358,12 @@ function makeque(responseDiv) {
 function resolve(responseDiv,subject,question,id) {
   let resolve = document.createElement("button");
   resolve.innerText = "Resolve";
-  resolve.style.backgroundColor = "rgba(191, 166, 22, 1)";
+  resolve.style.backgroundColor = "rgba(34, 51, 240, 1)";
   resolve.style.color = "white";
-  resolve.style.border = "2px solid rgba(191, 166, 22, 1)";
+  resolve.style.border = "2px solid rgba(34, 51, 240, 1)";
   resolve.style.float = "right";
   resolve.style.marginTop = "20px";
   resolve.style.marginLeft = "80px";
-  resolve.style.marginRight= "20px";
   resolve.style.height = "30px";
   resolve.style.borderRadius = "5px";
   resolve.onclick=()=>{
@@ -463,13 +451,11 @@ function createCommentBox(responseDiv) {
 function createResponseSubmitButton(addresponse, responseDiv, id) {
   let submit = document.createElement("button");
   submit.innerText = "submit";
-  submit.style.backgroundColor = "navy";
-  submit.style.color = "rgba(239, 216, 86, 1)";
-  submit.style.border = "2px solid navy";
+  submit.style.backgroundColor = "rgba(34, 51, 240, 1)";
+  submit.style.color = "white";
+  submit.style.border = "2px solid rgba(34, 51, 240, 1)";
   submit.style.float = "right";
   submit.style.marginTop = "10px";
-  submit.style.marginRight = "20px";
-   submit.style.marginBottom= "20px";
   submit.style.height = "30px";
   submit.style.borderRadius = "5px";
   submit.onclick = () => {
@@ -506,19 +492,15 @@ function addNewResponse( addresponse,name, comment, id, time) {
   let ResponseDiv = document.createElement("div");
   ResponseDiv.style.width = "400px";
   ResponseDiv.style.overflowWrap = "break-word";
-  ResponseDiv.style.backgroundColor = "rgba(231, 221, 164, 1)";
+  ResponseDiv.style.backgroundColor = "rgb(240,240,240)";
   ResponseDiv.style.marginLeft = "60px";
   ResponseDiv.style.borderRight = "none";
   ResponseDiv.style.borderLeft = "none";
   ResponseDiv.style.borderTop = "none";
-  ResponseDiv.style.paddingLeft="20px";
-  ResponseDiv.style.paddingRight="20px";
-  
-  ResponseDiv.style.color="rgba(123, 106, 6, 1)";
-  ResponseDiv.id=id;
-  ResponseDiv.style.borderBottom = "2px solid rgba(123, 106, 6, 1)";
+  ResponseDiv.id-=id;
+  ResponseDiv.style.borderBottom = "2px solid rgb(180,180,180)";
   ResponseDiv.innerHTML =
-    `<h2 style="text-decoration:underline;">${name}</h2>
+    `<h2>${name}</h2>
   ` +
     comment +
     "<br>" +
